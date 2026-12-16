@@ -24,6 +24,8 @@ export interface LegacyLine {
   code: string;
   from: string;
   to: string;
+  /** Line colour as RRGGBB (no '#'), or '' when upstream has none. */
+  color?: string;
   /** Ordered stop ids per direction. */
   routes: number[][];
 }
@@ -56,6 +58,7 @@ interface UpstreamLine {
   lin_comer?: string;
   nombre_orig?: string;
   nombre_dest?: string;
+  color?: string;
   rutas?: UpstreamRoute[];
 }
 
@@ -124,6 +127,7 @@ export function buildLegacyCatalog(raw: UpstreamCatalog): LegacyCatalog {
       code: normalizeText(entry?.lin_comer ?? id),
       from: normalizeText(entry?.nombre_orig ?? ''),
       to: normalizeText(entry?.nombre_dest ?? ''),
+      color: String(entry?.color ?? '').replace(/[^0-9a-fA-F]/g, '').slice(0, 6),
       routes: (entry?.rutas ?? [])
         .map((route) => (route?.paradas ?? []).map((stopId) => toNumber(stopId)).filter((stopId) => stopId > 0))
         .filter((route) => route.length > 1),

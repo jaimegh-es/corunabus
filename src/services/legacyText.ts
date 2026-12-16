@@ -81,7 +81,7 @@ export function catalogText(catalog: LegacyCatalog): string {
  * Arrivals at one stop.
  *
  * P <id>|<nombre>|<lat>|<lng>
- * L <numero>|<min1,min2,min3>      (vacío cuando no hay bus cerca)
+ * L <numero>|<min1,min2,min3>|<RRGGBB>  (minutos vacío si no hay bus cerca)
  * T <hh:mm>
  * END
  *
@@ -109,12 +109,13 @@ export function stopText(
     .map((lineId) => ({
       lineId,
       code: catalog.linesById[lineId]?.code ?? String(lineId),
+      color: catalog.linesById[lineId]?.color ?? '',
       minutes: byId.get(lineId)?.minutes ?? [],
     }))
     .sort((a, b) => a.code.localeCompare(b.code, 'es', { numeric: true }));
 
   for (const entry of sorted) {
-    records.push(`L ${sanitize(entry.code)}|${entry.minutes.join(',')}`);
+    records.push(`L ${sanitize(entry.code)}|${entry.minutes.join(',')}|${entry.color.length === 6 ? entry.color : ''}`);
   }
 
   records.push(`T ${clock(now)}`);

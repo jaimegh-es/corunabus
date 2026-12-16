@@ -87,6 +87,8 @@ describe('text wire format', () => {
     expect(text).toMatch(/^P 523\|.+\|43\./m);
     expect(text).toContain('L 1|7,21');
     expect(text).toContain('L 14|');
+    // El tercer campo es el color de la línea (RRGGBB), para el recuadro del J2ME.
+    expect(text).toMatch(/^L 1\|7,21\|[0-9A-Fa-f]{6}$/m);
     expect(text.trimEnd().split('\r\n').at(-1)).toBe('END');
   });
 
